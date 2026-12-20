@@ -294,7 +294,6 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
         <ul>
           <li>Designed and owned the rendering pipeline: game and editor viewports, camera, screen-to-world picking and multi-pass rendering.</li>
           <li>Profiled the busiest level and added GPU-instanced sprite batching, cutting draw calls by 38%.</li>
-          <li>Built the engine core loop, a real-time CPU profiler and the editor’s transform gizmo and animation editor.</li>
           <li>Took the engine to the web with a WebGL/WebAssembly build.</li>
         </ul>
         <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li><li>ImGui</li><li>Emscripten</li><li>FMOD</li></ul>
@@ -302,75 +301,10 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
       </div>
     </article>
 
-        <div class="engine" id="engine">
-      <div class="engine-head">
-        <h3>Inside our engine</h3>
-        <p><span class="key"><i aria-hidden="true"></i>code I wrote</span> · everything else built by the team, no commercial engine</p>
-      </div>
-      <div class="engine-grid">
-        <div class="eg"><h4>Rendering · OpenGL 3.3 / WebGL 2</h4><ul>
-          <li class="me">Render system: game and editor viewports, split layouts, draw ordering</li>
-          <li class="me">GPU-instanced sprite batching (250 → 156 draw calls)</li>
-          <li class="me">Orthographic 2D camera with aspect-aware projection, focus and zoom</li>
-          <li class="me">Screen-to-world picking, hit tests and selection framing</li>
-          <li class="me">2D lighting: procedural glow lights with radial falloff</li>
-          <li class="me">Combat VFX and player hit feedback</li>
-          <li>Sprite and sprite-sheet rendering, shapes, UI sprites</li>
-          <li>Sprite-sheet animation component</li>
-          <li>Drop shadows, hit flash, global brightness</li>
-          <li>FreeType text rendering with a glyph cache</li>
-          <li>Particle system with saved VFX presets</li>
-          <li>MPEG-1 video cutscenes with colour keying</li>
-        </ul></div>
-        <div class="eg"><h4>Editor · Dear ImGui</h4><ul>
-          <li class="me">Transform gizmo: translate, rotate, scale</li>
-          <li class="me">Sprite-sheet animation editor</li>
-          <li class="me">Per-frame CPU profiler: update, render, UI</li>
-          <li class="me">Docked layout, hierarchy, inspector, properties</li>
-          <li class="me">JSON data editor, layer panel, prefab spawn panel</li>
-          <li>Content browser with drag-and-drop import</li>
-          <li>Undo / redo</li>
-          <li>Asset manager and build-size analyzer</li>
-          <li>Glow-light painting tool</li>
-        </ul></div>
-        <div class="eg"><h4>Core & architecture</h4><ul>
-          <li class="me">Main loop: clamped delta time, window events, UI frame lifecycle</li>
-          <li>System manager with per-system timing</li>
-          <li>Component-based game objects and object factory</li>
-          <li>Message bus</li>
-          <li>Layers for grouping and visibility</li>
-          <li>Multiple game projects per engine; File → New Game scaffolds code and content</li>
-          <li>Crash logger and responsiveness watchdog</li>
-        </ul></div>
-        <div class="eg"><h4>Memory & data</h4><ul>
-          <li>Page-based fixed-size object allocator</li>
-          <li>Pooled game objects and typed component pools</li>
-          <li>JSON serialization for levels, prefabs and config</li>
-          <li>Prefab, resource and asset managers</li>
-          <li>Debug-heap leak detection</li>
-        </ul></div>
-        <div class="eg"><h4>Gameplay systems</h4><ul>
-          <li class="me">Boss fight, enemy animations, health bars (game code)</li>
-          <li class="me">AI: decision trees, blackboard, behaviour component</li>
-          <li>2D physics: AABB movement, collision response, triggers</li>
-          <li>Uniform-grid broad phase</li>
-          <li>Attack hitbox system</li>
-          <li>Keyboard, mouse and gamepad input</li>
-          <li>Immediate-mode GUI for menus</li>
-        </ul></div>
-        <div class="eg"><h4>Audio & platforms</h4><ul>
-          <li>FMOD on desktop, Web Audio in the browser</li>
-          <li>Combat audio events</li>
-          <li>One codebase, two targets: Windows and WebAssembly</li>
-          <li>CMake presets; chunked asset package streamed to the browser</li>
-        </ul></div>
-      </div>
-    </div>
-
     <article class="project flip" id="flatland">
       <div class="media-col">
         <div class="viewport" data-switcher>
-          <div class="vp-bar"><span><b data-label>Level 1 · First Light</b> · autoplay</span><span>inputs from my level solver</span></div>
+          <div class="vp-bar"><span><b data-label>Level 1 · First Light</b> · autoplay</span><span>Gameplay replay</span></div>
           <div class="vp-media" style="aspect-ratio:16/9"><video data-screen src="assets/fb-l1.mp4" poster="assets/fb-l1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Flatland Bound gameplay"></video>
             <div class="hud" data-hud>left: <span>P1's view</span> · right: P2's view, turned 90°</div></div>
           <div class="vp-tabs" role="tablist" aria-label="Flatland Bound levels">
@@ -399,9 +333,9 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
         <p class="role">Solo project · networked co-op · Sep – Oct 2026</p>
         <p>Two players share one 3D voxel world but each only ever sees a flat projection of it: P1 from the front, P2 from 90° round. Anyone can turn the world to any angle, and the physics keeps running while it turns, so the turn that builds a bridge for you can slide the floor out from under your partner.</p>
         <div class="stats">
-          <div class="stat"><b>17 ms</b><small>key to screen at any ping, with prediction</small></div>
-          <div class="stat"><b>199→1.7%</b><small>idle server CPU after the rewrite</small></div>
-          <div class="stat"><b>100%</b><small>ties won by the real first presser</small></div>
+          <div class="stat"><b>17 ms</b><small>input response with prediction</small></div>
+          <div class="stat"><b>199%→1.7%</b><small>idle server CPU after the rewrite</small></div>
+          <div class="stat"><b>2–5 ms</b><small>average gap between rotation starts</small></div>
         </div>
         <div class="lat" id="fb-lat">
           <div class="lat-head"><span>Input delay at</span>
@@ -411,10 +345,9 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
           <small>Measured with scripted key presses and emulated latency on one machine.</small>
         </div>
         <ul>
-          <li>Client-side prediction with server reconciliation: inputs are numbered every tick and the server applies exactly one per tick. With 10% of inputs lost, only 4 of 928 snapshots moved the predicted player.</li>
-          <li>NTP-style clock sync: turns start on the server clock, so both screens start turning within 2–5 ms at 100 ms latency, and simultaneous presses are settled by timestamp.</li>
-          <li>Rewrote the course's busy-waiting server as event-driven and lock-free (DDS waitsets, C11-atomic SPSC queues, 25× a mutex queue), secured with DDS Security: X.509, signed permissions and AES-GCM.</li>
-          <li>Any-angle projected collision, a level generator and a two-player solver on the real physics; the solver's routes became the input tapes that play the footage above.</li>
+          <li>I numbered inputs by tick so the client could predict movement and reconcile it with server snapshots. Across all tested delays, input appeared on screen in one frame (about 17 ms), compared with 135–318 ms without prediction.</li>
+          <li>I used NTP-style clock synchronization to schedule rotations on both clients. With 100 ms of simulated one-way latency, their start times differed by 2–5 ms on average.</li>
+          <li>I replaced busy-waiting with DDS WaitSet notifications and a 60 Hz simulation loop that sleeps between ticks. A lock-free SPSC queue passes messages between threads. Idle server CPU usage fell from 199% to 1.7%.</li>
         </ul>
         <ul class="tags"><li>C11</li><li>OpenGL 3.3</li><li>Cyclone DDS</li><li>Netcode</li><li>Lock-free</li><li>Linux</li></ul>
       </div>
@@ -623,65 +556,11 @@ const tr = (() => {
   "draw calls per frame": "每帧绘制调用次数",
   "Designed and owned the rendering pipeline: game and editor viewports, camera, screen-to-world picking and multi-pass rendering.": "设计并负责渲染管线，包括游戏与编辑器视口、相机、从屏幕坐标到世界坐标的拾取和多遍渲染。",
   "Profiled the busiest level and added GPU-instanced sprite batching, cutting draw calls by 38%.": "分析最繁忙关卡的性能，用 GPU 实例化批量绘制精灵，将绘制调用减少了 38%。",
-  "Built the engine core loop, a real-time CPU profiler and the editor’s transform gizmo and animation editor.": "开发引擎主循环、实时 CPU 性能分析器，以及编辑器中的变换控件和动画编辑器。",
   "Took the engine to the web with a WebGL/WebAssembly build.": "通过 WebGL 和 WebAssembly 将引擎移植到浏览器。",
   "Play in browser ↗": "在线试玩 ↗",
-  "Inside our engine": "深入了解自研引擎",
-  "code I wrote": "我编写的部分",
-  "· everything else built by the team, no commercial engine": "· 其余部分由团队成员开发，未使用商业引擎",
-  "Rendering · OpenGL 3.3 / WebGL 2": "渲染 · OpenGL 3.3 / WebGL 2",
-  "Render system: game and editor viewports, split layouts, draw ordering": "渲染系统，包括游戏和编辑器视口、分屏布局与绘制顺序",
-  "GPU-instanced sprite batching (250 → 156 draw calls)": "GPU 实例化精灵批处理（绘制调用从 250 次降至 156 次）",
-  "Orthographic 2D camera with aspect-aware projection, focus and zoom": "2D 正交相机，支持宽高比自适应投影、聚焦与缩放",
-  "Screen-to-world picking, hit tests and selection framing": "屏幕到世界坐标拾取、命中测试与选中对象取景",
-  "2D lighting: procedural glow lights with radial falloff": "2D 光照，程序生成带径向衰减的辉光",
-  "Combat VFX and player hit feedback": "战斗特效与玩家受击反馈",
-  "Sprite and sprite-sheet rendering, shapes, UI sprites": "精灵、精灵图集、几何形状和 UI 精灵渲染",
-  "Sprite-sheet animation component": "精灵图集动画组件",
-  "Drop shadows, hit flash, global brightness": "投影、受击闪烁与全局亮度",
-  "FreeType text rendering with a glyph cache": "带字形缓存的 FreeType 文本渲染",
-  "Particle system with saved VFX presets": "可保存特效预设的粒子系统",
-  "MPEG-1 video cutscenes with colour keying": "支持色键抠像的 MPEG-1 过场动画",
-  "Editor · Dear ImGui": "编辑器 · Dear ImGui",
-  "Transform gizmo: translate, rotate, scale": "变换控件，支持平移、旋转和缩放",
-  "Sprite-sheet animation editor": "精灵图集动画编辑器",
-  "Per-frame CPU profiler: update, render, UI": "逐帧分析更新、渲染和 UI 的 CPU 耗时",
-  "Docked layout, hierarchy, inspector, properties": "停靠布局、层级视图、检查器与属性面板",
-  "JSON data editor, layer panel, prefab spawn panel": "JSON 数据编辑器、图层面板与预制体生成面板",
-  "Content browser with drag-and-drop import": "支持拖放导入的内容浏览器",
-  "Undo / redo": "撤销与重做",
-  "Asset manager and build-size analyzer": "资源管理器与构建包体积分析工具",
-  "Glow-light painting tool": "辉光绘制工具",
-  "Core & architecture": "核心与架构",
-  "Main loop: clamped delta time, window events, UI frame lifecycle": "主循环，涵盖帧间隔限制、窗口事件与 UI 帧生命周期",
-  "System manager with per-system timing": "可对每个系统单独计时的系统管理器",
-  "Component-based game objects and object factory": "组件式游戏对象与对象工厂",
-  "Message bus": "消息总线",
-  "Layers for grouping and visibility": "用于分组和控制可见性的图层",
-  "Multiple game projects per engine; File → New Game scaffolds code and content": "同一引擎支持多个项目，通过“文件 → 新建游戏”生成代码与内容框架",
-  "Crash logger and responsiveness watchdog": "崩溃日志与无响应监测",
-  "Memory & data": "内存与数据",
-  "Page-based fixed-size object allocator": "按页管理的定长对象分配器",
-  "Pooled game objects and typed component pools": "游戏对象池与按类型划分的组件池",
-  "JSON serialization for levels, prefabs and config": "关卡、预制体与配置的 JSON 序列化",
-  "Prefab, resource and asset managers": "预制体、资源与素材管理器",
-  "Debug-heap leak detection": "调试堆内存泄漏检测",
-  "Gameplay systems": "游戏系统",
-  "Boss fight, enemy animations, health bars (game code)": "首领战、敌人动画与血条（游戏逻辑）",
-  "AI: decision trees, blackboard, behaviour component": "AI 决策树、黑板与行为组件",
-  "2D physics: AABB movement, collision response, triggers": "2D 物理，包括 AABB 移动、碰撞响应和触发器",
-  "Uniform-grid broad phase": "基于均匀网格的碰撞粗检测",
-  "Attack hitbox system": "攻击判定框系统",
-  "Keyboard, mouse and gamepad input": "键盘、鼠标与手柄输入",
-  "Immediate-mode GUI for menus": "用于菜单的即时模式 GUI",
-  "Audio & platforms": "音频与平台",
-  "FMOD on desktop, Web Audio in the browser": "桌面端使用 FMOD，浏览器端使用 Web Audio",
-  "Combat audio events": "战斗音效事件",
-  "One codebase, two targets: Windows and WebAssembly": "同一套代码支持 Windows 与 WebAssembly",
-  "CMake presets; chunked asset package streamed to the browser": "CMake 预设与浏览器端资源包分块流式加载",
   "Level 1 · First Light": "第 1 关 · 初光",
   "· autoplay": "· 自动播放",
-  "inputs from my level solver": "操作序列由我编写的关卡求解器生成",
+  "Gameplay replay": "游戏回放",
   "left:": "左侧为",
   "P1's view": "P1 视角",
   "· right: P2's view, turned 90°": "· 右侧为旋转 90° 后的 P2 视角",
@@ -696,17 +575,16 @@ const tr = (() => {
   "hold E ▶": "按住 E ▶",
   "Solo project · networked co-op · Sep – Oct 2026": "个人项目 · 联网合作 · 2026 年 9 至 10 月",
   "Two players share one 3D voxel world but each only ever sees a flat projection of it: P1 from the front, P2 from 90° round. Anyone can turn the world to any angle, and the physics keeps running while it turns, so the turn that builds a bridge for you can slide the floor out from under your partner.": "两位玩家共享一个三维体素世界，却各自只能看到它的平面投影。P1 从正面看，P2 的视角与之相差 90°。双方都能把世界转到任意角度，旋转时物理模拟仍在继续。一次转动可能为你架起一座桥，却让队友脚下的地板滑走。",
-  "key to screen at any ping, with prediction": "开启预测后各测试延迟下的按键到画面响应时间",
+  "input response with prediction": "开启预测后的按键响应时间",
   "idle server CPU after the rewrite": "重写前后的服务器空闲 CPU 占用率",
-  "ties won by the real first presser": "同时按键时先按者的胜率",
+  "average gap between rotation starts": "两端开始旋转的平均时间差",
   "Input delay at": "输入延迟测试",
   "prediction on": "开启预测",
   "prediction off": "关闭预测",
   "Measured with scripted key presses and emulated latency on one machine.": "在同一台机器上通过脚本模拟按键和网络延迟进行测试。",
-  "Client-side prediction with server reconciliation: inputs are numbered every tick and the server applies exactly one per tick. With 10% of inputs lost, only 4 of 928 snapshots moved the predicted player.": "客户端预测配合服务器校正。每个逻辑帧给输入编号，服务器每帧只处理一条输入。即使丢失 10% 的输入，928 个快照中也只有 4 个触发了玩家位置校正。",
-  "NTP-style clock sync: turns start on the server clock, so both screens start turning within 2–5 ms at 100 ms latency, and simultaneous presses are settled by timestamp.": "采用类似 NTP 的时钟同步机制，以服务器时间启动旋转。网络延迟为 100 毫秒时，两端画面开始旋转的时间仅相差 2 至 5 毫秒。双方同时按键时按时间戳判定先后。",
-  "Rewrote the course's busy-waiting server as event-driven and lock-free (DDS waitsets, C11-atomic SPSC queues, 25× a mutex queue), secured with DDS Security: X.509, signed permissions and AES-GCM.": "将课程中的忙等待服务器重写为事件驱动的无锁架构，使用 DDS 等待集和基于 C11 原子操作的单生产者单消费者队列，速度达到互斥锁队列的 25 倍。通过 DDS Security、X.509、签名权限与 AES-GCM 保障安全。",
-  "Any-angle projected collision, a level generator and a two-player solver on the real physics; the solver's routes became the input tapes that play the footage above.": "实现任意角度的投影碰撞检测、关卡生成器和基于实际物理模拟的双人求解器。上方视频使用求解器生成的操作序列回放。",
+  "I numbered inputs by tick so the client could predict movement and reconcile it with server snapshots. Across all tested delays, input appeared on screen in one frame (about 17 ms), compared with 135–318 ms without prediction.": "我给每个逻辑帧的输入编号，让客户端先预测移动，再与服务器快照对账。在各档模拟延迟下，按键到画面响应都只需一帧（约 17 ms），关闭预测时为 135–318 ms。",
+  "I used NTP-style clock synchronization to schedule rotations on both clients. With 100 ms of simulated one-way latency, their start times differed by 2–5 ms on average.": "我用类似 NTP 的方法同步时钟，让两端按服务器指定的时间开始旋转。在 100 ms 模拟单程延迟下，两端平均相差 2–5 ms。",
+  "I replaced busy-waiting with DDS WaitSet notifications and a 60 Hz simulation loop that sleeps between ticks. A lock-free SPSC queue passes messages between threads. Idle server CPU usage fell from 199% to 1.7%.": "我用 DDS WaitSet 让网络线程在没有消息时阻塞等待，主线程以 60 Hz 更新，帧间休眠。线程间通过无锁 SPSC 队列传递消息，服务器空闲 CPU 占用率从 199% 降到 1.7%。",
   "Netcode": "网络同步",
   "Lock-free": "无锁编程",
   "3D City View": "三维城市视图",

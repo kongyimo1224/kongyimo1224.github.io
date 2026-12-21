@@ -62,6 +62,10 @@ h1 em{font-style:normal;color:var(--accent)}
 .vp-media{position:relative;aspect-ratio:16/10;max-width:100%;background:#000}
 .vp-media video,.vp-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hud{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:11px;line-height:1.5;background:rgba(7,8,11,.78);border:1px solid rgba(255,255,255,.12);padding:6px 9px;border-radius:4px;color:var(--hud-ink)}
+.vp-media [hidden]{display:none}
+.vp-media.drive{aspect-ratio:2048/1126}
+.vp-media.drive img{object-fit:contain}
+.vp-media.drive .hud:empty{display:none}
 .hud span{color:#ffb38a}
 
 /* sections */
@@ -356,11 +360,13 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
     <article class="project">
       <div class="media-col">
         <div class="viewport" data-switcher>
-          <div class="vp-bar"><span><b data-label>3D City View</b> · Singapore</span><span>Babylon.js × MapLibre GL</span></div>
-          <div class="vp-media"><video data-screen src="assets/chargedup-city.mp4" poster="assets/chargedup-city.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ChargedUp footage"></video>
-            <div class="hud" data-hud>vector tiles → meshes · <span>Web Workers</span> · culling · LOD</div></div>
+          <div class="vp-bar"><span><b data-label>Follow</b> · Singapore</span><span>Babylon.js × MapLibre GL</span></div>
+          <div class="vp-media drive"><img data-camera src="assets/chargedup-follow.webp" alt="ChargedUp · Follow"><video hidden data-screen muted loop playsinline preload="metadata" aria-label="ChargedUp footage"></video>
+            <div class="hud" data-hud></div></div>
           <div class="vp-tabs" role="tablist" aria-label="ChargedUp views">
-            <button type="button" role="tab" aria-selected="true" id="cu-city" data-src="assets/chargedup-city" data-label="3D City View" data-hud="vector tiles → meshes · &lt;span&gt;Web Workers&lt;/span&gt; · culling · LOD">3D city</button>
+            <button type="button" role="tab" aria-selected="true" id="cu-follow" data-image="assets/chargedup-follow.webp" data-label="Follow" data-hud="">Follow</button>
+            <button type="button" role="tab" aria-selected="false" id="cu-first" data-image="assets/chargedup-first-person.webp" data-label="First person" data-hud="">First person</button>
+            <button type="button" role="tab" aria-selected="false" id="cu-city" data-src="assets/chargedup-city" data-label="3D City View" data-hud="vector tiles → meshes · &lt;span&gt;Web Workers&lt;/span&gt; · culling · LOD">3D city</button>
             <button type="button" role="tab" aria-selected="false" id="cu-routes" data-src="assets/chargedup-routes" data-label="Route Options" data-hud="charging stops ranked by &lt;span&gt;time, cost and detour&lt;/span&gt;">Route planner</button>
             <button type="button" role="tab" aria-selected="false" id="cu-stations" data-src="assets/chargedup-stations" data-label="Station Network" data-hud="&lt;span&gt;2,733&lt;/span&gt; charging locations across Singapore">Stations</button>
           </div>
@@ -587,6 +593,8 @@ const tr = (() => {
   "I replaced busy-waiting with DDS WaitSet notifications and a 60 Hz simulation loop that sleeps between ticks. A lock-free SPSC queue passes messages between threads. Idle server CPU usage fell from 199% to 1.7%.": "我用 DDS WaitSet 让网络线程在没有消息时阻塞等待，主线程以 60 Hz 更新，帧间休眠。线程间通过无锁 SPSC 队列传递消息，服务器空闲 CPU 占用率从 199% 降到 1.7%。",
   "Netcode": "网络同步",
   "Lock-free": "无锁编程",
+  "Follow": "跟随视角",
+  "First person": "第一人称",
   "3D City View": "三维城市视图",
   "· Singapore": "· 新加坡",
   "vector tiles → meshes ·": "矢量瓦片 → 网格 ·",
@@ -844,9 +852,20 @@ document.querySelectorAll('[data-switcher]').forEach(box => {
   const tabs = [...box.querySelectorAll('[role="tab"]')];
   tabs.forEach(t => t.addEventListener('click', () => {
     tabs.forEach(o => o.setAttribute('aria-selected', o === t));
-    v.loop = !('once' in t.dataset);
-    v.poster = t.dataset.src + '.jpg'; v.src = t.dataset.src + '.mp4';
-    const p = v.play(); if (p) p.catch(() => {});
+    const camera = box.querySelector('[data-camera]');
+    if (camera) {
+      camera.hidden = !t.dataset.image;
+      v.hidden = !camera.hidden;
+    }
+    if (camera && t.dataset.image) {
+      v.pause();
+      camera.src = t.dataset.image;
+      camera.alt = 'ChargedUp · ' + t.dataset.label;
+    } else {
+      v.loop = !('once' in t.dataset);
+      v.poster = t.dataset.src + '.jpg'; v.src = t.dataset.src + '.mp4';
+      const p = v.play(); if (p) p.catch(() => {});
+    }
     if (label) label.textContent = tr(t.dataset.label);
     if (hud) hud.innerHTML = tr(t.dataset.hud);
   }));

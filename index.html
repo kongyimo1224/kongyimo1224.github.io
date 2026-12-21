@@ -382,7 +382,7 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
             <button type="button" role="tab" aria-selected="false" id="cu-stations" data-src="assets/chargedup-stations" data-label="Station Network" data-hud="&lt;span&gt;2,733&lt;/span&gt; charging locations across Singapore">Stations</button>
           </div>
         </div>
-        <small class="route-source">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · OSRM</small>
+        <small class="route-source">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · OSRM · <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener">LTA · Singapore Open Data Licence</a></small>
       </div>
       <div class="text-col">
         <h3>ChargedUp</h3>
@@ -1606,6 +1606,27 @@ window.ShaderLab = { open, close, DEMOS };
 })();
 </script>
 
-<script defer src="assets/chargedup-drive.js"></script>
+<script type="module">
+const driveRoot = document.querySelector('[data-camera]');
+const trip = driveRoot.querySelector('.trip');
+trip.inert = true;
+const status = document.createElement('span');
+status.style.cssText = 'position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);color:#142f4d';
+status.textContent = 'Loading Jurong East…';
+driveRoot.append(status);
+const loadDrive = new IntersectionObserver(async ([entry]) => {
+  if (!entry.isIntersecting) return;
+  loadDrive.disconnect();
+  try {
+    await import('./assets/chargedup-drive.js?v=4c6a35d');
+    trip.inert = false;
+    status.remove();
+  } catch(error) {
+    console.error(error);
+    status.innerHTML = '<a href="assets/chargedup-city.mp4">3D unavailable · Watch video</a>';
+  }
+}, {rootMargin:'450px'});
+loadDrive.observe(driveRoot.parentElement);
+</script>
 </body>
 </html>

@@ -74,7 +74,11 @@ h1 em{font-style:normal;color:var(--accent)}
 .trip output{min-width:47px;text-align:right}
 .drive .place{position:absolute;background:#101723db;color:white;padding:4px 7px;border-radius:4px;font-size:10px}
 .drive .place{top:9px;left:9px}
-.route-source{display:block;margin-top:6px;font:11px/1.5 var(--mono);color:inherit}
+.map-info{position:relative;flex:none}
+.map-info summary{cursor:pointer;list-style:none;font:16px/1 sans-serif;color:var(--hud-ink)}
+.map-info summary::-webkit-details-marker{display:none}
+.map-info small{position:absolute;z-index:5;right:0;top:22px;width:min(250px,65vw);padding:12px;background:#101723;color:white;border-radius:6px;font:12px/1.6 var(--mono)}
+.map-info a{color:inherit;text-decoration:underline}
 @media(max-width:600px){.vp-media.drive{aspect-ratio:1.45}.drive .trip{gap:4px}}
 .vp-media.drive .hud:empty{display:none}
 .hud span{color:#ffb38a}
@@ -371,7 +375,7 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
     <article class="project">
       <div class="media-col">
         <div class="viewport" data-switcher>
-          <div class="vp-bar"><span><b data-label>Follow</b> · Singapore</span><span>Babylon.js · 3D demo</span></div>
+          <div class="vp-bar"><span><b data-label>Follow</b> · Singapore</span><span style="margin-left:auto">Babylon.js · 3D demo</span><details class="map-info"><summary aria-label="Map credits" title="Map credits">ⓘ</summary><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · OSRM · <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener">LTA · Singapore Open Data Licence</a></small></details></div>
           <div class="vp-media drive"><div data-camera><canvas aria-label="ChargedUp 3D route simulation"></canvas><span class="place">Jurong East · 1.71 km</span><div class="trip"><button type="button" aria-label="Play">▶</button><button type="button" data-reset aria-label="Reset">↺</button><input type="range" min="0" max="1000" value="0" aria-label="Route progress"><output>1711 m</output><select aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option selected value="5">5×</option><option value="10">10×</option></select></div></div><video hidden data-screen muted loop playsinline preload="metadata" aria-label="ChargedUp footage"></video>
             <div class="hud" data-hud></div></div>
           <div class="vp-tabs" role="tablist" aria-label="ChargedUp views">
@@ -382,7 +386,6 @@ html[lang=zh-CN] p,html[lang=zh-CN] li{line-height:1.75}
             <button type="button" role="tab" aria-selected="false" id="cu-stations" data-src="assets/chargedup-stations" data-label="Station Network" data-hud="&lt;span&gt;2,733&lt;/span&gt; charging locations across Singapore">Stations</button>
           </div>
         </div>
-        <small class="route-source">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · OSRM · <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener">LTA · Singapore Open Data Licence</a></small>
       </div>
       <div class="text-col">
         <h3>ChargedUp</h3>
